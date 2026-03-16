@@ -1,0 +1,23 @@
+[Unit]
+Description=APScheduler daemon for zipeline_mcp_platform
+After=network.target mysql.service
+Requires=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/zipeline_mcp_platform
+Environment="PATH=/home/ubuntu/zipeline_env/bin"
+ExecStart=/home/ubuntu/zipeline_env/bin/python /home/ubuntu/zipeline_mcp_platform/manage.py run_scheduler
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
